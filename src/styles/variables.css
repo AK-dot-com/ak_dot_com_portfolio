@@ -1,0 +1,55 @@
+:root {
+  /* Color */
+  --color-bg: #ffffff;
+  --color-bg-subtle: #f5f8fc;
+  --color-bg-inverted: #10203f;
+  --color-primary: #1e3a8a;
+  --color-primary-dark: #142a63;
+  --color-accent: #1d4ed8;
+  --color-accent-soft: #eaf1ff;
+  --color-highlight: #eab308;
+  --color-text: #1b2333;
+  --color-text-muted: #454e60;
+  --color-text-inverted: #eef3fc;
+  --color-border: #e3e8f0;
+  --color-border-strong: #c9d3e3;
+
+  /* Typography */
+  --font-jp: -apple-system, "Hiragino Kaku Gothic ProN", "Hiragino Sans",
+    "Yu Gothic Medium", "Yu Gothic", "Noto Sans JP", "Meiryo", sans-serif;
+  --font-en: "Inter", -apple-system, "Segoe UI", "Yu Gothic", sans-serif;
+
+  --fs-display: clamp(2.5rem, 1.85rem + 2.9vw, 4.25rem);
+  --fs-h2: clamp(1.85rem, 1.55rem + 1.4vw, 2.75rem);
+  --fs-h3: 1.375rem;
+  --fs-body: 1rem;
+  --fs-small: 0.875rem;
+  --fs-eyebrow: 0.8125rem;
+
+  --lh-tight: 1.25;
+  --lh-body: 1.8;
+
+  /* Spacing */
+  --space-3xs: 4px;
+  --space-2xs: 8px;
+  --space-xs: 12px;
+  --space-sm: 16px;
+  --space-md: 24px;
+  --space-lg: 40px;
+  --space-xl: 64px;
+  --space-2xl: 96px;
+  --space-3xl: 140px;
+
+  /* Layout */
+  --container-width: 1120px;
+  --container-padding: clamp(20px, 5vw, 48px);
+  --radius-sm: 6px;
+  --radius-md: 10px;
+
+  /* Motion */
+  --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 160ms;
+  --duration-base: 240ms;
+  --duration-reveal: 640ms;
+}
+

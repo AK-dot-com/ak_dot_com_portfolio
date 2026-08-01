@@ -1,0 +1,133 @@
+.section {
+  padding-top: var(--space-2xl);
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  font-size: var(--fs-small);
+  font-weight: 600;
+  color: var(--color-accent);
+  margin-bottom: var(--space-lg);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(280px, 420px) minmax(0, 1fr);
+  gap: var(--space-2xl);
+  align-items: start;
+}
+
+.imageCol {
+  position: sticky;
+  top: calc(76px + var(--space-lg));
+}
+
+.contentCol {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+}
+
+.category {
+  font-family: var(--font-en);
+  font-size: var(--fs-eyebrow);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin-bottom: var(--space-sm);
+}
+
+.title {
+  font-size: var(--fs-h2);
+  color: var(--color-primary-dark);
+}
+
+.sectionHeading {
+  font-size: var(--fs-h3);
+  color: var(--color-primary-dark);
+  margin-bottom: var(--space-sm);
+}
+
+.overviewText {
+  color: var(--color-text-muted);
+  line-height: 1.9;
+  white-space: pre-line;
+}
+
+.techBlock {
+  padding-top: var(--space-lg);
+  border-top: 1px solid var(--color-border);
+}
+
+.techList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xs);
+}
+
+.techItem {
+  font-family: var(--font-en);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-primary-dark);
+  background: var(--color-accent-soft);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  padding: 3px var(--space-xs);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  padding-top: var(--space-lg);
+  border-top: 1px solid var(--color-border);
+}
+
+.linkButtonPrimary,
+.linkButtonSecondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 20px;
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  transition: background-color var(--duration-base) var(--ease-standard),
+    border-color var(--duration-base) var(--ease-standard);
+}
+
+.linkButtonPrimary {
+  background: var(--color-primary);
+  color: #ffffff;
+}
+
+.linkButtonPrimary:hover {
+  background: var(--color-primary-dark);
+}
+
+.linkButtonSecondary {
+  border: 1px solid var(--color-border-strong);
+  color: var(--color-primary-dark);
+}
+
+.linkButtonSecondary:hover {
+  border-color: var(--color-primary);
+  background: var(--color-bg-subtle);
+}
+
+@media (max-width: 800px) {
+  .layout {
+    grid-template-columns: 1fr;
+    gap: var(--space-xl);
+  }
+
+  .imageCol {
+    position: static;
+    max-width: 420px;
+    margin-inline: auto;
+    width: 100%;
+  }
+}
