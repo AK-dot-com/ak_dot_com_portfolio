@@ -46,7 +46,7 @@ export default function ContactForm() {
   if (status === "submitted") {
     return (
       <p className={styles.success} role="status">
-        お問い合わせを受け付けました。ご入力いただいたメールアドレス宛に確認メールをお送りしましたのでご確認ください。
+        お問い合わせを受け付けました。内容を確認のうえ、担当より改めてご連絡いたします。
       </p>
     );
   }
