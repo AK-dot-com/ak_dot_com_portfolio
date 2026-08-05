@@ -43,20 +43,20 @@ export const works = [
     demo: null,
     featured: true,
   },
-  {
-    slug: "ui-improvement",
-    title: "UI改善提案",
-    category: "UX改善",
-    description:
-      "既存サイトのUI課題を洗い出し、改善提案と実装を行ったプロジェクト。",
-    overview:
-      "既存Webサイトの導線・情報設計上の課題を分析し、改善案の提示から一部実装までを担当しました。ユーザー行動を踏まえた優先度付けと、実装コストを踏まえた現実的な改善提案を意識しています。",
-    tech: ["HTML", "CSS", "JavaScript"],
-    image: "/images/works/ui-improvement/ui-improvement.png",
-    github: null,
-    demo: null,
-    featured: true,
-  },
+  // {
+  //   slug: "ui-improvement",
+  //   title: "UI改善提案",
+  //   category: "UX改善",
+  //   description:
+  //     "既存サイトのUI課題を洗い出し、改善提案と実装を行ったプロジェクト。",
+  //   overview:
+  //     "既存Webサイトの導線・情報設計上の課題を分析し、改善案の提示から一部実装までを担当しました。ユーザー行動を踏まえた優先度付けと、実装コストを踏まえた現実的な改善提案を意識しています。",
+  //   tech: ["HTML", "CSS", "JavaScript"],
+  //   image: "/images/works/ui-improvement/ui-improvement.png",
+  //   github: null,
+  //   demo: null,
+  //   featured: true,
+  // },
 ];
 
 export function getWorkBySlug(slug) {
