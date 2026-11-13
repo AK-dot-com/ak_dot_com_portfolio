@@ -2,32 +2,12 @@ import Link from "next/link";
 import styles from "./Footer.module.css";
 
 export default function Footer() {
-  const year = new Date().getFullYear();
-
   return (
     <footer className={styles.footer}>
       <div className={`container ${styles.inner}`}>
-        <p className={styles.brand}>AK_dot_com</p>
-
-        <ul className={styles.links}>
-          <li>
-            <Link href="/works">Works</Link>
-          </li>
-          <li>
-            <Link href="/contact">Contact</Link>
-          </li>
-          <li>
-            <a
-              href="https://github.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              GitHub
-            </a>
-          </li>
-        </ul>
-
-        <p className={styles.copyright}>&copy; {year} AK_dot_com</p>
+        <Link href="/" className={styles.brand}>AK<span>_dot_com</span></Link>
+        <div className={styles.meta}><p>Web design &amp; development<br />Based in Japan</p><div><Link href="/works">Works</Link><Link href="/contact">Contact</Link><a href="https://github.com/AK-dot-com" target="_blank" rel="noreferrer">GitHub ↗</a></div></div>
+        <div className={styles.bottom}><p>© {new Date().getFullYear()} AK_dot_com</p><a href="#top">Back to top ↑</a></div>
       </div>
     </footer>
   );

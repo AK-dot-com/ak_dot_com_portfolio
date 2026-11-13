@@ -1,251 +1,87 @@
-import Image from "next/image";
 import Link from "next/link";
-import {
-  PenTool,
-  Code2,
-  Cloud,
-  BarChart3,
-  Handshake,
-  BookOpen,
-  ShieldCheck,
-  Clock,
-  CheckCircle2,
-} from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, Check, Code2, Gauge, PanelsTopLeft, ServerCog } from "lucide-react";
 import Reveal from "@/components/Reveal";
-import SectionTitle from "@/components/SectionTitle";
-import IconFeatureCard from "@/components/IconFeatureCard";
-import SkillBar from "@/components/SkillBar";
 import WorkCard from "@/components/WorkCard";
 import { getFeaturedWorks } from "@/data/works";
 import styles from "./page.module.css";
 
-const PROCESS_STEPS = [
-  { label: "Design", icon: PenTool },
-  { label: "Build", icon: Code2 },
-  { label: "Deploy", icon: Cloud },
-  { label: "Operate", icon: BarChart3 },
+const SERVICES = [
+  { number: "01", icon: PanelsTopLeft, title: "Webサイト制作", text: "情報設計からデザイン、実装、公開まで。目的と運用を見据えたサイトを一貫して制作します。" },
+  { number: "02", icon: Code2, title: "フロントエンド実装", text: "HTML / CSS / JavaScript / Next.jsを中心に、軽快で更新しやすい画面を構築します。" },
+  { number: "03", icon: ServerCog, title: "WordPress・運用", text: "CMS構築、既存サイトの更新、サーバー移管など、公開後の実務まで継続して支えます。" },
+  { number: "04", icon: Gauge, title: "改善・最適化", text: "導線、UI、表示速度、SEOの課題を整理し、効果と実装コストのバランスから改善します。" },
 ];
 
-const ABOUT_FEATURES = [
-  {
-    icon: Handshake,
-    title: "Reliable Communication",
-    description:
-      "リモートでのやり取りが多い中でも、認識のズレが起きないよう丁寧な連絡・進捗共有を大切にしています。",
-  },
-  {
-    icon: BookOpen,
-    title: "Continuous Learning",
-    description:
-      "新しい技術やツールを継続的にキャッチアップし、実務での提案や改善に活かすようにしています。",
-  },
-  {
-    icon: ShieldCheck,
-    title: "Quality First",
-    description:
-      "見た目の美しさだけでなく、使いやすさ・保守性・表示速度まで意識した品質にこだわります。",
-  },
-  {
-    icon: Clock,
-    title: "On-time Delivery",
-    description:
-      "納期を守ることを前提に、余裕を持ったスケジュール管理で安心して任せていただける体制を整えています。",
-  },
-];
-
-// NOTE: 習熟度(%)は暫定値です。実際のスキルレベルに合わせて調整してください。
-const TECHNICAL_SKILLS = [
-  { label: "HTML / CSS", level: 95 },
-  { label: "JavaScript", level: 80 },
-  { label: "React / Next.js", level: 70 },
-  { label: "WordPress", level: 95 },
-  { label: "Git / GitHub", level: 80 },
-];
-
-const SUPPORT_ITEMS = [
-  "Webサイト制作（コーポレート / LP / ポートフォリオなど）",
-  "WordPressサイト構築・カスタマイズ",
-  "サイト運用・保守・更新サポート",
-  "サーバー設定・移管・トラブル対応",
-  "SEO・表示速度・UI/UXの改善提案",
-];
-
-const SUPPORT_TAGS = [
-  "企画・要件定義",
-  "デザイン・コーディング",
-  "CMS構築（WordPress等）",
-  "サーバー・ドメイン設定",
-  "公開・運用・保守",
-  "改善提案・UI改善",
+const FLOW = [
+  ["Listen", "目的や課題、現在の運用状況を整理します。"],
+  ["Shape", "情報の優先順位を決め、最適な構成を設計します。"],
+  ["Build", "見た目と使いやすさを両立して実装します。"],
+  ["Grow", "公開後も更新・改善を積み重ねます。"],
 ];
 
 export default function Home() {
   const featuredWorks = getFeaturedWorks();
-
   return (
     <>
-      {/* Hero */}
       <section id="hero" className={styles.hero}>
-        <div className={styles.heroBg} aria-hidden="true">
-          {/*
-            現在はプレースホルダーイラスト（public/images/hero/hero-background.svg）。
-            実写真に差し替える場合は同パスに横長（16:9目安）の画像を配置してください。
-          */}
-          <Image
-            src="/images/hero/hero-background.png"
-            alt=""
-            fill
-            priority
-            className={styles.heroBgImage}
-          />
-          <div className={styles.heroBgOverlay} />
-        </div>
-
         <div className={`container ${styles.heroInner}`}>
-          <div className={styles.heroText}>
-            <p className={styles.heroEyebrow}>
-              Web制作で、ビジネスの可能性をカタチにする
-            </p>
-            <h1 className={styles.heroTitle}>
-              <span className={styles.heroTitleAccent}>Creative &amp; Reliable</span>
-              <span className={styles.heroTitleMain}>AK_dot_com</span>
-            </h1>
-            <p className={styles.heroLead}>
-              HTML・CSS・JavaScriptを中心に、
-              <br />
-              Webサイト制作から運用・改善まで対応します。
-            </p>
+          <p className={styles.kicker}><span /> WEB DESIGN &amp; DEVELOPMENT — JAPAN</p>
+          <h1 className={styles.heroTitle}>Make it clear.<br /><em>Make it work.</em></h1>
+          <div className={styles.heroBottom}>
+            <p className={styles.heroCopy}>伝わる設計と、確かな実装。<br />Web制作から運用改善まで、ひとつながりで支えます。</p>
+            <Link href="/#works" className={styles.circleLink} aria-label="制作実績を見る"><ArrowDownRight size={26} /></Link>
+          </div>
+        </div>
+        <div className={styles.heroRail} aria-hidden="true"><span>AK DOT COM</span><span>DESIGN / BUILD / OPERATE</span></div>
+      </section>
 
-            <div className={styles.heroActions}>
-              <Link href="/contact" className={styles.buttonPrimary}>
-                Contactへ
-              </Link>
-              <Link href="/works" className={styles.buttonSecondary}>
-                Worksを見る
-              </Link>
+      <section className={styles.intro}>
+        <div className={`container ${styles.introGrid}`}>
+          <p className={styles.sectionIndex}>01 / APPROACH</p>
+          <Reveal className={styles.introContent}>
+            <h2>つくるだけで終わらない。<br /><span>使われ、育つWeb</span>を。</h2>
+            <div className={styles.introBody}>
+              <p>見た目を整えるだけでは、ビジネスの課題は解決しません。誰に何を伝え、どう行動してもらうかを整理し、公開後の更新まで考えて設計します。</p>
+              <p>フリーランスとして3年以上。小回りの利く対応と、認識のずれを残さない丁寧なコミュニケーションを大切にしています。</p>
             </div>
-
-            <ol className={styles.process} aria-label="対応領域：制作から運用までの流れ">
-              {PROCESS_STEPS.map((step, index) => (
-                <li key={step.label} className={styles.processStep}>
-                  <span className={styles.processIcon} aria-hidden="true">
-                    <step.icon size={16} strokeWidth={2} />
-                  </span>
-                  <span className={styles.processLabel}>{step.label}</span>
-                  {index < PROCESS_STEPS.length - 1 ? (
-                    <span className={styles.processLine} aria-hidden="true" />
-                  ) : null}
-                </li>
-              ))}
-            </ol>
-          </div>
-        </div>
-      </section>
-
-      {/* About Me */}
-      <section id="about" className="section">
-        <div className="container">
-          <Reveal>
-            <SectionTitle
-              eyebrow="About Me"
-              title="信頼されるパートナーとして、制作から運用まで伴走します"
-              description="フリーランスとして3年以上、Web制作・サイト運用・サーバー関連対応に携わってきました。「伝わるデザイン」と「使いやすさ」を両立したサイトづくりを大切にしています。"
-            />
           </Reveal>
-          <div className={styles.featureGrid}>
-            {ABOUT_FEATURES.map((feature, index) => (
-              <Reveal key={feature.title} delay={index * 80}>
-                <IconFeatureCard
-                  icon={feature.icon}
-                  title={feature.title}
-                  description={feature.description}
-                />
-              </Reveal>
-            ))}
-          </div>
         </div>
       </section>
 
-      {/* Skills */}
-      <section id="skills" className="section sectionSubtle">
+      <section id="works" className={styles.worksSection}>
         <div className="container">
-          <Reveal>
-            <SectionTitle eyebrow="Skills" title="対応可能な技術・経験" />
-          </Reveal>
-
-          <div className={styles.skillsGrid}>
-            <Reveal className={styles.skillsPanel}>
-              <h3 className={styles.panelHeading}>Technical Skills</h3>
-              <div className={styles.barList}>
-                {TECHNICAL_SKILLS.map((skill) => (
-                  <SkillBar key={skill.label} label={skill.label} level={skill.level} />
-                ))}
-              </div>
-            </Reveal>
-
-            <Reveal delay={80} className={styles.skillsPanel}>
-              <h3 className={styles.panelHeading}>Experience &amp; Support</h3>
-              <ul className={styles.checkList}>
-                {SUPPORT_ITEMS.map((item) => (
-                  <li key={item} className={styles.checkItem}>
-                    <CheckCircle2 size={18} strokeWidth={2} className={styles.checkIcon} />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </Reveal>
-
-            <Reveal delay={160} className={styles.skillsPanel}>
-              <h3 className={styles.panelHeading}>対応可能な範囲</h3>
-              <div className={styles.tagList}>
-                {SUPPORT_TAGS.map((tag) => (
-                  <span key={tag} className={styles.tag}>
-                    {tag}
-                  </span>
-                ))}
-              </div>
-            </Reveal>
+          <div className={styles.headingRow}>
+            <div><p className={styles.sectionIndex}>02 / SELECTED WORKS</p><h2 className={styles.sectionTitle}>Work that<br />speaks clearly.</h2></div>
+            <Link href="/works" className={styles.textLink}>すべての実績 <ArrowUpRight size={17} /></Link>
           </div>
+          <div className={styles.workGrid}>{featuredWorks.map((work, index) => <Reveal key={work.slug} delay={index * 90}><WorkCard work={work} index={index + 1} /></Reveal>)}</div>
         </div>
       </section>
 
-      {/* Featured Works */}
-      <section id="works" className="section">
+      <section id="skills" className={styles.servicesSection}>
         <div className="container">
-          <Reveal>
-            <SectionTitle
-              eyebrow="Works"
-              title="制作実績"
-              description="これまでに制作した一部のWebサイトをご紹介します。"
-            />
-          </Reveal>
-          <div className={styles.workGrid}>
-            {featuredWorks.map((work, index) => (
-              <Reveal key={work.slug} delay={index * 80}>
-                <WorkCard work={work} />
-              </Reveal>
-            ))}
+          <div className={styles.headingRow}><div><p className={styles.sectionIndexLight}>03 / CAPABILITIES</p><h2 className={`${styles.sectionTitle} ${styles.titleLight}`}>From idea<br />to operation.</h2></div><p className={styles.servicesLead}>企画・制作・公開・運用。<br />必要なところから、必要な分だけ。</p></div>
+          <div className={styles.serviceList}>
+            {SERVICES.map(({ number, icon: Icon, title, text }) => <Reveal key={number} className={styles.serviceItem}><span className={styles.serviceNumber}>{number}</span><Icon className={styles.serviceIcon} strokeWidth={1.4} /><h3>{title}</h3><p>{text}</p></Reveal>)}
           </div>
-          <div className={styles.worksMore}>
-            <Link href="/works" className={styles.buttonSecondary}>
-              実績一覧を見る
-            </Link>
+          <div className={styles.techLine}><span>HTML / CSS</span><span>JavaScript</span><span>React / Next.js</span><span>WordPress</span><span>Git / GitHub</span></div>
+        </div>
+      </section>
+
+      <section id="about" className={styles.processSection}>
+        <div className="container">
+          <p className={styles.sectionIndex}>04 / PROCESS</p>
+          <div className={styles.processLayout}>
+            <Reveal><h2 className={styles.processTitle}>Good work starts<br />with a good <em>dialogue.</em></h2><p className={styles.processCopy}>相談しやすく、進み方が見えること。専門用語で曖昧にせず、判断に必要な情報を共有しながら進めます。</p></Reveal>
+            <ol className={styles.flowList}>{FLOW.map(([title, text], index) => <li key={title}><span>0{index + 1}</span><div><h3>{title}</h3><p>{text}</p></div><Check size={20} /></li>)}</ol>
           </div>
         </div>
       </section>
 
-      {/* Contact誘導 */}
       <section id="contact" className={styles.ctaSection}>
         <div className={`container ${styles.ctaInner}`}>
-          <Reveal>
-            <h2 className={styles.ctaTitle}>お仕事のご相談はお気軽に</h2>
-            <p className={styles.ctaLead}>
-              Web制作・サイト運用・改善に関するご相談を承っています。
-            </p>
-            <Link href="/contact" className={styles.buttonPrimaryInverted}>
-              Contactへ
-            </Link>
-          </Reveal>
+          <p className={styles.sectionIndexLight}>05 / CONTACT</p><h2>Have a project<br />in mind?</h2>
+          <div className={styles.ctaBottom}><p>新規制作、リニューアル、運用改善。<br />まだ整理できていない段階でも大丈夫です。</p><Link href="/contact" className={styles.ctaButton}>相談してみる <ArrowUpRight size={22} /></Link></div>
         </div>
       </section>
     </>

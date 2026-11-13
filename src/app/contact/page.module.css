@@ -1,3 +1,3 @@
-.section {
-  padding-top: var(--space-2xl);
-}
+.section { padding-top: 110px; background: var(--color-bg-subtle); }
+.section :global(.container) { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(50px, 10vw, 150px); align-items: start; }
+@media (max-width: 800px) { .section { padding-top: 72px; } .section :global(.container) { grid-template-columns: 1fr; } }

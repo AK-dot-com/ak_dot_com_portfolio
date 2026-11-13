@@ -13,13 +13,13 @@ export default function WorksPage() {
     <section className={`section ${styles.section}`}>
       <div className="container">
         <SectionTitle
-          eyebrow="Works"
-          title="制作実績"
-          description="これまでに手掛けたWeb制作・開発の実績です。"
+          eyebrow="Selected Works"
+          title="考え、つくり、改善したもの。"
+          description="Webサイト制作、アプリケーション、UI改善。課題に対してどう向き合ったかをご紹介します。"
         />
         <div className={styles.grid}>
-          {works.map((work) => (
-            <WorkCard key={work.slug} work={work} />
+          {works.map((work, index) => (
+            <WorkCard key={work.slug} work={work} index={index + 1} />
           ))}
         </div>
       </div>

@@ -8,11 +8,11 @@ export const metadata = {
     template: "%s | AK_dot_com Portfolio",
   },
   description:
-    "制作から運用まで対応するWeb制作者・AKのポートフォリオサイト。HTML/CSS/JavaScriptによるフロントエンド開発、WordPress運用、サーバー移管、サイト改善の実績を紹介しています。",
+    "伝わる設計と確かな実装で、Web制作から運用改善まで支えるAK_dot_comのポートフォリオ。",
   openGraph: {
     title: "AK_dot_com Portfolio",
     description:
-      "制作から運用まで対応するWeb制作者・AKのポートフォリオサイト。",
+      "伝わる設計と確かな実装。Web制作から運用改善まで支えます。",
     type: "website",
     locale: "ja_JP",
   },
@@ -21,7 +21,7 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="ja">
-      <body>
+      <body id="top">
         <Header />
         <main>{children}</main>
         <Footer />

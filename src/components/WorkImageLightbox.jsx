@@ -2,29 +2,21 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { createPortal } from "react-dom";
 import Image from "next/image";
 import { X, ZoomIn, ZoomOut } from "lucide-react";
 import styles from "./WorkImageLightbox.module.css";
 
 export default function WorkImageLightbox({ src, alt }) {
   const [open, setOpen] = useState(false);
-  const [mounted, setMounted] = useState(false);
   const [isZoomed, setIsZoomed] = useState(false); // ズーム状態を管理
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
 
   // モーダルが閉じたらズーム状態もリセット
   useEffect(() => {
-    if (!open) {
-      setIsZoomed(false);
-      return undefined;
-    }
+    if (!open) return undefined;
 
     function handleKeyDown(event) {
       if (event.key === "Escape") {
+        setIsZoomed(false);
         setOpen(false);
       }
     }
@@ -60,21 +52,19 @@ export default function WorkImageLightbox({ src, alt }) {
         </span>
       </button>
 
-      {open &&
-        mounted &&
-        createPortal(
+      {open && (
           <div
             className={styles.overlay}
             role="dialog"
             aria-modal="true"
             aria-label={`${alt}の拡大表示`}
-            onClick={() => setOpen(false)}
+            onClick={() => { setIsZoomed(false); setOpen(false); }}
           >
             {/* 閉じるボタン */}
             <button
               type="button"
               className={styles.closeButton}
-              onClick={() => setOpen(false)}
+              onClick={() => { setIsZoomed(false); setOpen(false); }}
               aria-label="拡大表示を閉じる"
             >
               <X size={24} strokeWidth={2} />
@@ -105,8 +95,7 @@ export default function WorkImageLightbox({ src, alt }) {
                 <Image src={src} alt={alt} fill sizes="90vw" className={styles.overlayImage} />
               </div>
             </div>
-          </div>,
-          document.body
+          </div>
         )}
     </>
   );
