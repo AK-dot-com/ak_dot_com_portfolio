@@ -6,7 +6,7 @@ import Image from "next/image";
 import { X, ZoomIn, ZoomOut } from "lucide-react";
 import styles from "./WorkImageLightbox.module.css";
 
-export default function WorkImageLightbox({ src, alt }) {
+export default function WorkImageLightbox({ src, alt, aspectRatio }) {
   const [open, setOpen] = useState(false);
   const [isZoomed, setIsZoomed] = useState(false); // ズーム状態を管理
 
@@ -36,6 +36,7 @@ export default function WorkImageLightbox({ src, alt }) {
       <button
         type="button"
         className={styles.trigger}
+        style={aspectRatio ? { aspectRatio } : undefined}
         onClick={() => setOpen(true)}
         aria-label={`${alt}を拡大表示`}
       >

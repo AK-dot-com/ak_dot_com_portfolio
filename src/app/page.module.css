@@ -21,8 +21,8 @@
 .sectionTitle { font: 750 var(--fs-h2)/.96 var(--font-en); letter-spacing: -.055em; margin-top: 24px; }
 .titleLight { color: var(--color-text-inverted); }
 .textLink { display: inline-flex; align-items: center; gap: 8px; border-bottom: 1px solid currentColor; padding-bottom: 4px; font-weight: 600; }
-.workGrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(18px, 2.5vw, 40px); align-items: start; }
-.workGrid > div:nth-child(2) { margin-top: 90px; }
+.workGrid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 64px clamp(18px, 2.5vw, 40px); align-items: start; }
+.workGrid > div:nth-child(even) { margin-top: 90px; }
 .servicesSection { padding-block: var(--space-3xl); background: var(--color-bg-inverted); color: var(--color-text-inverted); }
 .servicesLead { color: #b7b9b0; max-width: 320px; }
 .serviceList { border-top: 1px solid #3a3b36; }
@@ -47,7 +47,7 @@
 .ctaButton { display: inline-flex; align-items: center; justify-content: space-between; gap: 50px; min-width: 250px; padding: 20px 24px; background: var(--color-highlight); color: #151612; font-weight: 700; transition: transform .25s; }
 .ctaButton:hover { transform: translateY(-4px); }
 @media (max-width: 900px) {
-  .workGrid { grid-template-columns: 1fr 1fr; } .workGrid > div:nth-child(2) { margin-top: 50px; }
+  .workGrid { grid-template-columns: 1fr 1fr; } .workGrid > div:nth-child(even) { margin-top: 50px; }
   .serviceItem { grid-template-columns: 50px 44px 1fr; } .serviceItem p { grid-column: 3; }
   .processLayout { grid-template-columns: 1fr; }
 }
@@ -56,7 +56,7 @@
   .heroBottom { justify-content: space-between; align-items: center; gap: 16px; } .circleLink { width: 58px; height: 58px; flex: 0 0 auto; }
   .heroRail span:last-child { display: none; } .introGrid { grid-template-columns: 1fr; gap: 36px; }
   .introBody { grid-template-columns: 1fr; gap: 20px; margin-top: 40px; } .headingRow { align-items: flex-start; flex-direction: column; margin-bottom: 48px; }
-  .workGrid { grid-template-columns: 1fr; gap: 52px; } .workGrid > div:nth-child(2) { margin-top: 0; } .servicesLead { margin-top: -16px; }
+  .workGrid { grid-template-columns: 1fr; gap: 52px; } .workGrid > div:nth-child(even) { margin-top: 0; } .servicesLead { margin-top: -16px; }
   .serviceItem { grid-template-columns: 36px 1fr; gap: 16px; } .serviceIcon { display: none; } .serviceItem p { grid-column: 2; }
   .ctaInner h2 { font-size: 17vw; margin-top: 48px; } .ctaBottom { align-items: stretch; flex-direction: column; margin-top: 60px; } .ctaButton { width: 100%; }
 }

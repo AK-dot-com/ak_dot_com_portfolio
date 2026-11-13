@@ -61,6 +61,9 @@
   border-top: 1px solid var(--color-border);
 }
 
+.highlights { list-style: disc; padding-left: 1.25em; color: var(--color-text-muted); }
+.highlights li + li { margin-top: 12px; }
+
 .techList {
   display: flex;
   flex-wrap: wrap;

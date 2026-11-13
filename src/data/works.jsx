@@ -1,5 +1,20 @@
 export const works = [
   {
+    slug: "hyakusho-ichiba", title: "株式会社 百笑市場", category: "Corporate / WordPress",
+    description: "日本の農を世界へつなぐ米卸法人の公式サイト。WordPress実装からレスポンシブ対応まで担当。",
+    overview: "茨城県下妻市を拠点に、日本産米や農畜産物を国内外へ届ける株式会社 百笑市場のコーポレートサイトリニューアルに携わりました。\n\n支給デザイン・HTMLをもとにWordPressのオリジナルテーマへ実装。トップページと会社概要、事業内容、品質管理などの下層ページを整備し、企業の強みや事業情報へアクセスしやすいサイトに仕上げました。",
+    role: "WordPressテーマ実装 / コーディング / レスポンシブ対応 / お問い合わせフォーム実装 / 修正・表示検証",
+    highlights: [
+      "共通ヘッダー・フッターとページテンプレートを整備し、サイト全体の表示や導線を統一。",
+      "スマートフォンではナビゲーション、図版、表組み、長文の読みやすさを調整。",
+      "お問い合わせフォームの管理者通知・自動返信処理を実装。",
+      "原稿・画像の差し替えと修正指示に対応し、PC・スマートフォンの表示やリンクを検証。",
+    ],
+    tech: ["WordPress", "PHP", "HTML / CSS", "JavaScript"],
+    image: "/images/works/hyakusho-ichiba/desktop.png", imageAspectRatio: "16 / 9",
+    github: null, demo: "https://hyakusho-ichiba.co.jp/", demoLabel: "公開サイトを見る", featured: true,
+  },
+  {
     slug: "fridge-assistant", title: "冷蔵庫アシスタント", category: "Web Application",
     description: "食材の在庫と賞味期限を、迷わず管理できるパーソナルWebアプリ。",
     overview: "食材の登録・賞味期限管理・簡易的な献立提案機能を持つパーソナルユースのWebアプリです。JavaScriptとJSONによるローカルデータ管理を軸に、UIの使いやすさと状態管理のシンプルさを重視して設計しました。",

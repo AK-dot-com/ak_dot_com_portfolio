@@ -27,7 +27,7 @@ export default async function WorkDetailPage({ params }) {
     notFound();
   }
 
-  const { title, category, overview, tech, image, github, demo } = work;
+  const { title, category, overview, tech, image, github, demo, role, highlights, demoLabel } = work;
 
   return (
     <article className={`section ${styles.section}`}>
@@ -38,7 +38,7 @@ export default async function WorkDetailPage({ params }) {
 
         <div className={styles.layout}>
           <div className={styles.imageCol}>
-            <WorkImageLightbox src={image} alt={`${title}のスクリーンショット`} />
+            <WorkImageLightbox src={image} alt={`${title}のスクリーンショット`} aspectRatio={work.imageAspectRatio} />
           </div>
 
           <div className={styles.contentCol}>
@@ -51,6 +51,22 @@ export default async function WorkDetailPage({ params }) {
               <h2 className={styles.sectionHeading}>概要</h2>
               <p className={styles.overviewText}>{overview}</p>
             </div>
+
+            {role && (
+              <div>
+                <h2 className={styles.sectionHeading}>担当範囲</h2>
+                <p className={styles.overviewText}>{role}</p>
+              </div>
+            )}
+
+            {highlights?.length > 0 && (
+              <div>
+                <h2 className={styles.sectionHeading}>実装のポイント</h2>
+                <ul className={styles.highlights}>
+                  {highlights.map((item) => <li key={item}>{item}</li>)}
+                </ul>
+              </div>
+            )}
 
             <div className={styles.techBlock}>
               <h2 className={styles.sectionHeading}>使用技術</h2>
@@ -72,7 +88,7 @@ export default async function WorkDetailPage({ params }) {
                     rel="noopener noreferrer"
                     className={styles.linkButtonPrimary}
                   >
-                    Demoを見る
+                    {demoLabel || "Demoを見る"}
                   </a>
                 )}
                 {github && (
