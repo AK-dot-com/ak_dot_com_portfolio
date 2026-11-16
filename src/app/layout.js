@@ -3,6 +3,7 @@ import Footer from "@/components/Footer";
 import "./globals.css";
 
 export const metadata = {
+  metadataBase: new URL("https://ak-dot-com-portfolio.vercel.app"),
   title: {
     default: "AK_dot_com Portfolio | Web制作・フロントエンド開発",
     template: "%s | AK_dot_com Portfolio",
