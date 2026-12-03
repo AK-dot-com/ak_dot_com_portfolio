@@ -37,9 +37,11 @@ export default async function WorkDetailPage({ params }) {
         </Link>
 
         <div className={styles.layout}>
-          <div className={styles.imageCol}>
-            <WorkImageLightbox src={image} alt={`${title}のスクリーンショット`} aspectRatio={work.imageAspectRatio} />
-          </div>
+          {image && (
+            <div className={styles.imageCol}>
+              <WorkImageLightbox src={image} alt={`${title}のスクリーンショット`} aspectRatio={work.imageAspectRatio} />
+            </div>
+          )}
 
           <div className={styles.contentCol}>
             <div>
