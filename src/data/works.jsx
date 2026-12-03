@@ -26,6 +26,7 @@ export const works = [
       "お問い合わせフォームの構成を見直し、変更を実装。",
     ],
     tech: ["Joomla"],
+    image: "/images/works/malis-dental/desktop.png", imageAspectRatio: "3372 / 1860",
     github: null, demo: "https://malis-dental.com/ja/%E3%83%9B%E3%83%BC%E3%83%A0/", demoLabel: "公開サイトを見る", featured: true,
   },
   {
